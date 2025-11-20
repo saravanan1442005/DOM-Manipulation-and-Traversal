@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery DOM Manipulation</title>
+
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        #firstItem {
+            background-color: rgb(84, 84, 15);
+        }
+        #lastItem {
+            background-color: rgb(14, 227, 255);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Fruit List</h2>
+
+    <ul id="fruitList">
+        <li>Apple</li>
+        <li>Banana</li>
+        <li>Cherry</li>
+    </ul>
+
+    <p id="totalCount"></p>
+
+    <script>
+        $(document).ready(function () {
+
+            // Change text color of all list items
+            $("#fruitList li").css("color", "blue");
+
+            // Add new list item 'Mango'
+            $("#fruitList").append("<li>Mango</li>");
+
+            // Highlight first and last items
+            $("#fruitList li:first").attr("id", "firstItem");
+            $("#fruitList li:last").attr("id", "lastItem");
+
+            // Display total item count
+            let count = $("#fruitList li").length;
+            $("#totalCount").text("Total items: " + count);
+
+        });
+    </script>
+
+</body>
+</html>
